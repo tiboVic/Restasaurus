@@ -67,7 +67,7 @@ function getImageDescription(metaData) {
  */
 function getLicense(metaData) {
     if (!metaData || !metaData.LicenseShortName) {
-        return "Unknown"; // ou "CC-BY" par défaut
+        return 'Unknown'; // ou "CC-BY" par défaut
     }
     return metaData.LicenseShortName.value;
 }
@@ -114,7 +114,10 @@ function processImageData(imageData, data) {
     data.image = {}; // toujours créer un objet image
 
     if (imageData?.imageinfo?.length > 0) {
-        const { imageinfo: [imageInfo], title } = imageData;
+        const {
+            imageinfo: [imageInfo],
+            title,
+        } = imageData;
         const metaData = imageInfo.extmetadata || {};
 
         data.image.title = getImageTitle(title);
@@ -123,19 +126,19 @@ function processImageData(imageData, data) {
         if ('Artist' in metaData) data = handleAuthor(data, metaData.Artist.value);
         else if ('Credit' in metaData) data = handleAuthor(data, metaData.Credit.value);
 
-        data.image.imageURL = imageInfo.descriptionurl || "";
+        data.image.imageURL = imageInfo.descriptionurl || '';
         data.image.license = getLicense(metaData);
         data.image.licenseURL = getLicenseURL(metaData);
         data.image.dateCreated = getDateCreated(metaData);
         data.image.dateAccessed = new Date().toISOString();
     } else {
         // pas d'image dispo → mettre valeurs par défaut
-        data.image.title = "Unknown";
-        data.image.description = "";
-        data.image.imageURL = "";
-        data.image.license = "Unknown";
-        data.image.licenseURL = "";
-        data.image.dateCreated = "";
+        data.image.title = 'Unknown';
+        data.image.description = '';
+        data.image.imageURL = '';
+        data.image.license = 'Unknown';
+        data.image.licenseURL = '';
+        data.image.dateCreated = '';
         data.image.dateAccessed = new Date().toISOString();
     }
 
