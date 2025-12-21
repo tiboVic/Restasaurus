@@ -427,6 +427,7 @@ module.exports = {
     apiEndpoints,
     returnHome,
     retrieveAllDinosaurs,
+    searchDinosByPartialName,
     retrieveAllImages,
     retrieveAllNames,
     retrieveAllDiets,
@@ -441,4 +442,5 @@ module.exports = {
     retrieveRandomImages,
     retrieveDinosaursByQuery,
 };
+
 
