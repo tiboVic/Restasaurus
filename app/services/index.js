@@ -66,7 +66,10 @@ async function searchDinosByPartialName(namePart) {
     // On cherche où le champ 'name' correspond à l'expression régulière
     return await Dinosaur.find({
         name: { $regex: namePart, $options: 'i' },
-    }).limit(20); // On limite à 20 pour ne pas surcharger
+    }).populate('image') 
+    .populate('source')
+    .populate('classificationInfo'
+    .limit(20); // On limite à 20 pour ne pas surcharger
 }
 
 /**
@@ -281,3 +284,4 @@ module.exports = {
     returnRandomImages,
     returnDinosaursByQuery,
 };
+
