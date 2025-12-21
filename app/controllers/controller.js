@@ -61,9 +61,7 @@ async function retrieveAllDinosaurs(req, res) {
     }
 }
 
-/**
- * Recherche les dinosaures dont le nom contient la chaîne saisie.
- */
+/** Recherche les dinosaures dont le nom contient la chaîne saisie. */
 async function searchDinosByPartialName(req, res) {
     try {
         const { query } = req.query; // On récupère ?query=Tyra
@@ -434,6 +432,3 @@ module.exports = {
     retrieveRandomImages,
     retrieveDinosaursByQuery,
 };
-
-
-

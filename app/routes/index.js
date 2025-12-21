@@ -39,4 +39,3 @@ router.get('/search', retrieveDinosaursByQuery);
 router.get('/search/name', searchDinosByPartialName);
 
 module.exports = router;
-
