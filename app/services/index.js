@@ -53,6 +53,21 @@ async function retrieveAllDinosaurs(page) {
 }
 
 /**
+ * Recherche les dinosaures par nom partiel.
+ * * @async
+ * @function
+ * @param {string} namePart - La partie du nom à rechercher (ex: "Tyra")
+ * @returns {Promise<object[]>} Liste des dinosaures correspondants.
+ */
+async function searchDinosByPartialName(namePart) {
+    // On utilise directement le modèle Mongoose 'Dinosaur'
+    // On cherche où le champ 'name' correspond à l'expression régulière
+    return await Dinosaur.find({
+        name: { $regex: namePart, $options: 'i' }
+    }).limit(20); // On limite à 20 pour ne pas surcharger
+}
+
+/**
  * Retrieves all dinosaur images from the database, paginated.
  *
  * @async
@@ -249,6 +264,7 @@ async function returnDinosaursByQuery(clade, diet, locomotion) {
 module.exports = {
     pushDinosaurToDB,
     retrieveAllDinosaurs,
+    searchDinosByPartialName,
     retrieveAllImages,
     retrieveAllNames,
     retrieveAllDiets,
@@ -263,3 +279,4 @@ module.exports = {
     returnRandomImages,
     returnDinosaursByQuery,
 };
+
