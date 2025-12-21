@@ -68,7 +68,7 @@ async function searchDinosByPartialName(namePart) {
         name: { $regex: namePart, $options: 'i' },
     }).populate('image') 
     .populate('source')
-    .populate('classificationInfo'
+    .populate('classificationInfo')
     .limit(20); // On limite à 20 pour ne pas surcharger
 }
 
@@ -284,4 +284,5 @@ module.exports = {
     returnRandomImages,
     returnDinosaursByQuery,
 };
+
 
