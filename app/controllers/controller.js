@@ -61,14 +61,6 @@ async function retrieveAllDinosaurs(req, res) {
     }
 }
 
-Absolument, c'est même plus prudent. En créant une nouvelle fonction dédiée, tu ne touches pas à ton code existant qui gère déjà la liste principale et la pagination. Aucun risque de tout casser.
-
-Voici comment ajouter une fonction de recherche partielle proprement.
-1. Dans controller.js
-
-Ajoute cette nouvelle fonction à la fin de ton fichier (avant le module.exports) :
-JavaScript
-
 /**
  * Recherche les dinosaures dont le nom contient la chaîne saisie.
  */
@@ -442,5 +434,6 @@ module.exports = {
     retrieveRandomImages,
     retrieveDinosaursByQuery,
 };
+
 
 
