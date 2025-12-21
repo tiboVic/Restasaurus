@@ -3,6 +3,7 @@ const express = require('express');
 const {
     returnHome,
     retrieveAllDinosaurs,
+    searchDinosByPartialName,
     retrieveAllImages,
     retrieveAllNames,
     retrieveAllDiets,
@@ -35,5 +36,7 @@ router.get('/images', retrieveAllImages);
 router.get('/images/:id', retrieveImageById);
 router.get('/images/random/:count', retrieveRandomImages);
 router.get('/search', retrieveDinosaursByQuery);
+router.get('/search/name', searchDinosByPartialName);
 
 module.exports = router;
+
