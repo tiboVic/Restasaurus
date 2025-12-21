@@ -70,7 +70,7 @@ async function searchDinosByPartialName(req, res) {
         }
 
         // On appelle une nouvelle fonction dans ton service
-        const dinosaurs = await dinosaurService.searchPartialName(query);
+        const dinosaurs = await dinosaurService.searchDinosByPartialName(query);
 
         if (dinosaurs.length > 0) {
             res.status(200).json({ count: dinosaurs.length, data: dinosaurs });
@@ -432,3 +432,4 @@ module.exports = {
     retrieveRandomImages,
     retrieveDinosaursByQuery,
 };
+
