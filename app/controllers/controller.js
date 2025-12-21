@@ -61,6 +61,38 @@ async function retrieveAllDinosaurs(req, res) {
     }
 }
 
+Absolument, c'est même plus prudent. En créant une nouvelle fonction dédiée, tu ne touches pas à ton code existant qui gère déjà la liste principale et la pagination. Aucun risque de tout casser.
+
+Voici comment ajouter une fonction de recherche partielle proprement.
+1. Dans controller.js
+
+Ajoute cette nouvelle fonction à la fin de ton fichier (avant le module.exports) :
+JavaScript
+
+/**
+ * Recherche les dinosaures dont le nom contient la chaîne saisie.
+ */
+async function searchDinosByPartialName(req, res) {
+    try {
+        const { query } = req.query; // On récupère ?query=Tyra
+        if (!query) {
+            return res.status(400).json({ error: 'Une chaîne de recherche est requise.' });
+        }
+
+        // On appelle une nouvelle fonction dans ton service
+        const dinosaurs = await dinosaurService.searchPartialName(query);
+
+        if (dinosaurs.length > 0) {
+            res.status(200).json({ count: dinosaurs.length, data: dinosaurs });
+        } else {
+            res.status(404).json({ error: 'Aucun dinosaure ne correspond à cette recherche.' });
+        }
+    } catch (error) {
+        logger.error(error);
+        res.status(500).json({ error: 'Erreur lors de la recherche partielle.' });
+    }
+}
+
 /**
  * Retrieves all dinosaur images.
  *
@@ -409,3 +441,4 @@ module.exports = {
     retrieveRandomImages,
     retrieveDinosaursByQuery,
 };
+
